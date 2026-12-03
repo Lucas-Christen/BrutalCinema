@@ -197,14 +197,26 @@ Detalhado em [PLANO2.md](PLANO2.md), que substitui esta seção como plano do Tr
 - Opcional: API de terceiro (envio de e-mail com o ingresso, pôster do filme via API externa)
 - Corrigir pontos levantados pelo professor na apresentação do T1
 
-## Trabalho 3 - Direção (detalhar após entrega do T2)
+## Trabalho 3 - API em Laravel (entrega 03/12)
 
-- Novo repositório com Laravel
-- Migrations reproduzindo o modelo de dados
-- Rotas em `routes/api.php`: filmes, salas, sessões, assentos disponíveis, ingressos (GET, POST, PUT, DELETE)
-- Validação via Form Requests
-- Autenticação com Laravel Sanctum
-- Padrão de resposta JSON (`status`, `data`, `errors`)
-- Coleção de testes exportada (Insomnia ou Postman) versionada no repositório
+Feito em um repositório separado, `BrutalCinema-API`. Este repositório continua como a versão do Trabalho 2.
 
----
+Requisitos obrigatórios do enunciado:
+- Rotas exclusivamente para API, em `routes/api.php`
+- Controllers com validação de campos na gravação e na atualização
+- Models conectados ao banco, com migrations, relacionamentos e senha protegida
+- Rotas de criação, atualização, consulta e remoção (`POST`, `PUT`, `GET` e `DELETE`)
+- Autenticação da API com Laravel Sanctum (token no cabeçalho `Authorization`)
+- Respostas apenas em JSON, com um padrão (`status`, `message`, `data`, `errors`)
+
+Entrega:
+- Repositório público, com histórico de commits e `main` como versão final
+- README com integrante, atividades, particularidades, instalação e configuração
+- Testes das rotas em cliente HTTP (Insomnia), exportados na pasta do projeto, com instruções de importação
+
+Direção técnica:
+- Banco MariaDB novo (`brutalcinema_api`), sem alterar o banco do T2
+- Models `User`, `Filme`, `Sala`, `Sessao` e `Ingresso`, com seeders iguais ao `seed.sql`
+- `Route::apiResource` para filmes, salas e sessões; mapa de assentos; compra e cancelamento de ingressos
+- Form Requests com as mesmas regras e limites dos Trabalhos 1 e 2
+- Regras de negócio reaproveitadas: término da sessão, conflito de horário, meia-entrada e venda em transação
